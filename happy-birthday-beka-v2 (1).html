@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0620">
+<title>Happy Birthday Beka</title>
+<!-- Background photos: Pexels (free licence). Fonts: Google Fonts. -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@500;800;900&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffd36b;--pk:#ff5fa8;--vi:#9d7bff;--cy:#52d9ff;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#0b0620;color:#fff;font:500 16px/1.5 'Poppins','Noto Sans Ethiopic',system-ui,sans-serif;overflow:hidden}
+
+/* real photo background */
+.photo{position:fixed;inset:0;z-index:-3;background:#0b0620;overflow:hidden}
+.photo .ly{position:absolute;inset:-4%;opacity:0;transition:opacity 2s ease}
+.photo .ly.on{opacity:1}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.veil{position:fixed;inset:0;z-index:-2;background:radial-gradient(620px 520px at 50% 45%,rgba(157,123,255,.30),transparent 70%),linear-gradient(180deg,rgba(12,5,38,.84),rgba(30,10,76,.60) 45%,rgba(8,10,44,.88))}
+
+/* balloons: blown up, then float up, forever */
+#sky{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.bl{position:absolute;bottom:-200px;will-change:transform;animation:rise var(--d) linear both}
+.sw{animation:sway var(--s) ease-in-out infinite alternate}
+.in{transform-origin:50% 100%;animation:inflate 1.1s cubic-bezier(.2,1.4,.4,1) both}
+.bd{position:relative;width:100%;aspect-ratio:.82;border-radius:50% 50% 48% 48%/56% 56% 44% 44%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.8),rgba(255,255,255,0) 30%),var(--c);box-shadow:inset -8px -10px 18px rgba(0,0,0,.28),0 10px 30px rgba(0,0,0,.25)}
+.bd::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-6px;border:6px solid transparent;border-bottom:8px solid var(--c);border-top:0;filter:brightness(.85)}
+.st{width:1px;height:78px;margin:6px auto 0;background:rgba(255,255,255,.6)}
+@keyframes rise{to{transform:translateY(calc(-100vh - 460px))}}
+@keyframes sway{from{transform:translateX(-18px) rotate(-4deg)}to{transform:translateX(18px) rotate(4deg)}}
+@keyframes inflate{from{transform:scale(.04)}to{transform:scale(1)}}
+
+#cf{position:fixed;inset:0;z-index:2;pointer-events:none}
+
+/* content */
+.from{position:fixed;z-index:5;top:calc(var(--st) + 18px);left:50%;transform:translateX(-50%);padding:9px 20px;border-radius:99px;font:700 14px 'Poppins',sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.from b{color:var(--gold)}
+main{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px calc(30px + var(--sb))}
+.hb{font:900 clamp(40px,12vw,66px)/1.15 'Noto Sans Ethiopic',sans-serif;background:linear-gradient(90deg,var(--gold),var(--pk),var(--vi),var(--cy));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(255,95,168,.45));animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:200% 0}}
+.nm{font:900 clamp(72px,24vw,150px)/1 'Noto Sans Ethiopic',sans-serif;margin:6px 0 4px;letter-spacing:-.02em;background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 40px rgba(255,211,107,.35))}
+.en{font:600 13px 'Poppins',sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#e4dcff}
+
+/* lyrics that follow the melody */
+#lyr{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;min-height:70px;margin-top:22px;padding:0 6px;font:900 clamp(26px,8vw,40px)/1.35 'Noto Sans Ethiopic',sans-serif;transition:opacity .6s}
+#lyr.out{opacity:0}
+#lyr .s{color:rgba(255,255,255,.32);transition:color .12s,transform .14s,text-shadow .14s;display:inline-block}
+#lyr .s.e{margin-right:.42em}
+#lyr .s.done{color:#fff}
+#lyr .s.on{color:var(--gold);transform:scale(1.3) translateY(-5px);text-shadow:0 0 26px rgba(255,211,107,.95)}
+
+#wish{margin-top:22px;padding:17px 52px;border:0;border-radius:99px;font:700 17px 'Poppins',sans-serif;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--pk),var(--vi));box-shadow:0 10px 40px rgba(255,95,168,.5);animation:pulse 2.4s ease-in-out infinite}
+#wish:active{transform:scale(.96)}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(157,123,255,.75);transform:scale(1.05)}}
+
+/* wish card */
+.ov{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(6,3,22,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ov.on{display:flex;animation:fade .35s ease}
+@keyframes fade{from{opacity:0}}
+.wc{width:100%;max-width:460px;max-height:86vh;overflow-y:auto;padding:30px 24px;border-radius:28px;text-align:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 80px rgba(0,0,0,.5);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.wt{font:500 20px/1.95 'Noto Sans Ethiopic',sans-serif;white-space:pre-line;min-height:6em}
+.wt::after{content:"";display:inline-block;width:2px;height:1.1em;margin-left:3px;vertical-align:-3px;background:var(--gold);animation:cr .8s steps(1) infinite}
+.wt.done::after{display:none}
+@keyframes cr{50%{opacity:0}}
+.sig{margin-top:14px;font:800 22px 'Noto Sans Ethiopic',sans-serif;color:var(--gold);opacity:0;transition:opacity .8s}
+.sig.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.photo img,.hb,#wish{animation:none}}
+</style>
+</head>
+<body>
+<div class="photo" id="photo"></div>
+<div class="veil"></div>
+<div id="sky"></div>
+<canvas id="cf"></canvas>
+
+<div class="from">From <b id="from">Biniam</b></div>
+
+<main>
+  <div class="hb">መልካም ልደት</div>
+  <div class="nm" id="nm">ቤካ</div>
+  <div class="en">Happy Birthday</div>
+  <div id="lyr" class="out" aria-live="off"></div>
+  <button id="wish">My wish</button>
+</main>
+
+<div class="ov" id="ov"><div class="wc"><div class="wt" id="wt"></div><div class="sig" id="sig"></div></div></div>
+
+<script>
+'use strict';
+/* ===== Edit these ===== */
+const FROM='Biniam', FROM_AM='🎂', TO='Beka', TO_AM='ቤካ';
+const NAME_SYL=['ቤ','ካ'];   /* the name split into syllables, one per sung note (2 syllables) */
+const WISH=[
+ 'መልካም ልደት ቤካችን! 🥳🎂',
+ 'ጌታ ቀሪው እድሜህን ይባርክልህ፣ የደስታና የስኬት ዘመን ይሁንልህ!',
+ 'stay blessed! 🙌✨',
+].join('\n\n');
+/* Real birthday-balloon photos from Pexels (no people). Add or swap links here. */
+const PX=id=>'https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=1400';
+const PHOTOS=[PX(574282),PX(234196),PX(772478),PX(1590915),PX(3905885)];
+/* ====================== */
+const $=s=>document.querySelector(s);
+document.title='Happy Birthday '+TO;$('#from').textContent=FROM;$('#nm').textContent=TO_AM;
+const COL=['#ff4f9a','#ffc83d','#35d3ff','#9a6bff','#ff6b4a','#3dffa3','#ff8ad8'];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* photo background: crossfades, skips any link that fails */
+(function(){
+  const root=$('#photo'),L=[0,1].map(()=>{const d=document.createElement('div');d.className='ly';const im=document.createElement('img');im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';d.appendChild(im);root.appendChild(d);return d});
+  const bad=new Set(),N=PHOTOS.length;let i=0,top=0;
+  function show(n,t){t=t||0;if(t>=N||bad.size>=N)return;const k=((n%N)+N)%N;if(bad.has(k))return show(k+1,t+1);
+    i=k;const inc=L[1-top],out=L[top],im=inc.firstChild;
+    im.onerror=()=>{bad.add(k);inc.classList.remove('on');show(k+1,t+1)};
+    im.onload=()=>{inc.classList.add('on');out.classList.remove('on');top=1-top};
+    im.src=PHOTOS[k]}
+  show(0);setInterval(()=>{if(!document.hidden)show(i+1)},9000);
+})();
+
+/* balloons: keep blowing up and floating, always */
+const sky=$('#sky');
+function balloon(seed){
+  const w=rnd(54,116),d=rnd(10,18),e=document.createElement('div');e.className='bl';
+  e.style.cssText='left:'+rnd(-2,92).toFixed(1)+'%;width:'+w.toFixed(0)+'px;--d:'+d.toFixed(1)+'s;--s:'+rnd(2.4,4.6).toFixed(1)+'s;--c:'+COL[Math.floor(Math.random()*COL.length)]+(seed?';animation-delay:-'+rnd(0,d*.75).toFixed(1)+'s':'');
+  e.innerHTML='<div class="sw"><div class="in"><div class="bd"></div><div class="st"></div></div></div>';
+  e.addEventListener('animationend',ev=>{if(ev.target===e)e.remove()});sky.appendChild(e)}
+for(let k=0;k<14;k++)balloon(true);
+setInterval(()=>{if(!document.hidden&&sky.childElementCount<28)balloon(false)},600);
+
+/* confetti: gentle, constant */
+const cv=$('#cf'),cx=cv.getContext('2d');let P=[],W=0,H=0;
+function fit(){const r=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}fit();addEventListener('resize',fit);
+const CC=['#ff5fa8','#ffd36b','#52d9ff','#9d7bff','#7dffb0','#ff8a5c'];
+function conf(x,y,vx,vy){P.push({x,y,vx,vy,w:rnd(6,12),h:rnd(4,9),c:CC[Math.floor(Math.random()*CC.length)],r:rnd(0,6),vr:rnd(-.2,.2)})}
+function burst(x,y,n){for(let k=0;k<n;k++){const a=rnd(0,6.28),s=rnd(4,12);conf(x,y,Math.cos(a)*s,Math.sin(a)*s-6)}}
+(function loop(){cx.clearRect(0,0,W,H);
+  if(!document.hidden&&P.length<90&&Math.random()<.5)conf(rnd(0,W),-12,rnd(-.6,.6),rnd(1.2,2.6));
+  P=P.filter(p=>p.y<H+24);
+  P.forEach(p=>{p.vy+=.03;p.vx*=.995;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});
+  requestAnimationFrame(loop)})();
+
+/* ---------- the song: Happy Birthday melody with your Amharic words ----------
+   Each entry is [syllable, note, beats, endsWord]. One syllable is sung on each note. */
+const [N1,N2]=NAME_SYL;
+const SONG=[
+ [['መል','G4',.75],['ካም','G4',.25,1],['ል','A4',1],['ደት','G4',1,1],['ለ','C5',1],[N1,'B4',1],[N2,'B4',1,1]],
+ [['መል','G4',.75],['ካም','G4',.25,1],['ል','A4',1],['ደት','G4',1,1],['ለ','D5',1],[N1,'C5',1],[N2,'C5',1,1]],
+ [['መል','G4',.75],['ካም','G4',.25,1],['ል','G5',1],['ደት','E5',1,1],['መል','C5',.5],['ካም','C5',.5,1],['ል','B4',1],['ደት','A4',1,1]],
+ [['መል','F5',.75],['ካም','F5',.25,1],['ል','E5',1],['ደት','C5',1,1],['ለ','D5',1],[N1,'C5',1],[N2,'C5',1,1]]
+];
+const CHORDS=[['C3','G2'],['C3','G2'],['C3','F2'],['F2','C3']];   /* bass for each 3-beat bar */
+const NOTE={G4:392,A4:440,B4:494,C5:523,D5:587,E5:659,F5:698,G5:784},BASS={C3:131,G2:98,F2:87};
+const BT=.6;                                                       /* seconds per beat */
+const LEN=SONG.reduce((a,l)=>a+l.reduce((b,e)=>b+e[2],0),0)*BT+1.6;
+
+let AC=null,started=false,EVT=[],ptr=0;
+function tone(f,t,d,type,v){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05)}
+function play(){
+  setTimeout(play,LEN*1000);
+  if(!AC||AC.state!=='running')return;
+  let t=AC.currentTime+.1;EVT=[];ptr=0;
+  SONG.forEach((line,li)=>{
+    tone(BASS[CHORDS[li][0]],t,3*BT*.95,'sine',.2);tone(BASS[CHORDS[li][1]],t+3*BT,3*BT*.95,'sine',.2);
+    line.forEach((e,si)=>{tone(NOTE[e[1]],t,e[2]*BT*.95,'triangle',.2);tone(NOTE[e[1]]*2,t,e[2]*BT*.6,'sine',.04);EVT.push({t,li,si});t+=e[2]*BT})});
+  EVT.push({t,end:true})}
+async function wake(){
+  if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}}
+  try{await AC.resume()}catch(e){}
+  if(AC.state==='running'&&!started){started=true;play();['pointerup','touchend','click','keydown'].forEach(ev=>removeEventListener(ev,wake))}}
+['pointerup','touchend','click','keydown'].forEach(ev=>addEventListener(ev,wake));
+wake();   /* tries at once; browsers that block sound start it on the first tap */
+document.addEventListener('visibilitychange',()=>{if(!AC)return;document.hidden?AC.suspend():AC.resume()});
+
+/* lyrics: each syllable lights up exactly when its note plays */
+const lyr=$('#lyr');
+function fire(ev){
+  if(ev.end){lyr.classList.add('out');return}
+  const line=SONG[ev.li];
+  if(ev.si===0){lyr.classList.remove('out');lyr.innerHTML=line.map(e=>'<span class="s'+(e[3]?' e':'')+'">'+e[0]+'</span>').join('')}
+  const sp=lyr.children;
+  for(let i=0;i<sp.length;i++)sp[i].className='s'+(line[i][3]?' e':'')+(i<ev.si?' done':i===ev.si?' on':'');
+  if(ev.li===SONG.length-1&&ev.si===line.length-1)burst(W/2,H*.45,90)}
+(function sync(){
+  if(AC&&AC.state==='running'){const now=AC.currentTime;while(ptr<EVT.length&&EVT[ptr].t<=now){fire(EVT[ptr]);ptr++}}
+  requestAnimationFrame(sync)})();
+
+/* my wish */
+const ov=$('#ov'),wt=$('#wt'),sg=$('#sig');let tm=0;
+function openWish(){
+  ov.classList.add('on');wt.classList.remove('done');wt.textContent='';sg.classList.remove('on');sg.textContent=FROM_AM;
+  burst(W/2,H*.4,120);let k=0;clearInterval(tm);
+  tm=setInterval(()=>{k++;wt.textContent=WISH.slice(0,k);if(k>=WISH.length){clearInterval(tm);wt.classList.add('done');sg.classList.add('on')}},34)}
+function closeWish(){clearInterval(tm);ov.classList.remove('on')}
+$('#wish').addEventListener('click',openWish);
+ov.addEventListener('click',closeWish);
+</script>
+</body>
+</html>
